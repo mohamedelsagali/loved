@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ذكرياتنا الجميلة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- صفحة إدخال الباسورد -->
+    <div id="login-page" class="page active">
+        <div class="love-bg"></div>
+        <div class="login-container">
+            <div class="login-box">
+                <div class="heart-animation">💕</div>
+                <h1 class="login-title">متى أحببتني</h1>
+                <p class="login-subtitle">متى تعرفنا؟</p>
+                
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <input type="password" id="password-input" placeholder="أدخل الباسورد" required autofocus>
+                    </div>
+                    <button type="submit" class="login-btn">دخول 💕</button>
+                </form>
+                <p id="login-error" class="error-message"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- الصفحة الرئيسية -->
+    <div id="main-page" class="page">
+        <!-- شريط التنقل العلوي -->
+        <header class="main-header">
+            <div class="header-content">
+                <h1 class="header-title">💕 ذكرياتنا الجميلة 💕</h1>
+                <button id="mobile-menu-toggle" class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="فتح القائمة">
+                    <span></span><span></span><span></span>
+                </button>
+                <nav class="main-nav" id="main-nav">
+                    <button class="nav-btn active" onclick="showTab('gallery', this)">الصور</button>
+                    <button class="nav-btn" onclick="showTab('story', this)">قصتنا</button>
+                    <button class="nav-btn" onclick="showTab('vault', this)">الذكريات</button>
+                    <button class="nav-btn" onclick="showTab('music', this)">الموسيقى والأفلام</button>
+                    <button class="nav-btn" onclick="showTab('games', this)">الألعاب</button>
+                </nav>
+            </div>
+        </header>
+
+        <div class="main-container">
+            <div id="gallery-tab" class="tab-content active">
+                <div class="gallery-section">
+                    <h2 class="section-title">🖼️ صورنا الجميلة</h2>
+                    <div class="gallery-add-form">
+                        <button type="button" onclick="document.getElementById('image-file').click()" class="add-btn">📷 افتح المعرض واختر صورة</button>
+                        <input type="file" id="image-file" accept="image/*" class="input-field" style="display:none;" onchange="autoAddGalleryImage()">
+                        <input type="text" id="image-url" placeholder="رابط الصورة (اختياري)" class="input-field">
+                        <input type="date" id="image-date-input" class="input-field">
+                        <input type="text" id="image-story-input" placeholder="قصة الصورة" class="input-field">
+                        <button onclick="addGalleryImage()" class="add-btn">+ إضافة صورة جديدة</button>
+                    </div>
+                    <div class="gallery-container">
+                        <div class="gallery-main">
+                            <img id="main-image" src="" alt="صورتنا" class="main-image">
+                            <div class="gallery-overlay">
+                                <span id="image-date" class="image-date"></span>
+                                <span id="image-story-overlay" class="image-story-overlay"></span>
+                            </div>
+                            <div class="gallery-controls">
+                                <button class="gallery-btn prev-btn" onclick="previousImage()">❮</button>
+                                <button class="gallery-btn next-btn" onclick="nextImage()">❯</button>
+                            </div>
+                            <p id="image-counter" class="image-counter">1/50</p>
+                        </div>
+
+                        <div class="image-list">
+                            <h3>📅 ذكرياتنا</h3>
+                            <div id="images-menu" class="images-menu"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="vault-tab" class="tab-content">
+                <div class="vault-section">
+                    <h2 class="section-title">🏺 كبسولتنا الزمنية</h2>
+                    <div class="vault-container">
+                        <div class="vault-part">
+                            <h3>💌 رسائلنا المفضلة</h3>
+                            <div class="messages-vault" id="messages-vault"></div>
+                            <button onclick="addFavoriteMessage()" class="add-btn">+ إضافة رسالة مفضلة</button>
+                        </div>
+
+                        <div class="vault-part">
+                            <h3>📦 افتحها عندما...</h3>
+                            <div class="surprise-boxes" id="surprise-boxes"></div>
+                            <button onclick="createSurpriseBox()" class="add-btn">+ صندوق جديد</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="music-tab" class="tab-content">
+                <div class="music-section">
+                    <h2 class="section-title">🎵 أغانينا والأفلام</h2>
+                    <div class="music-container">
+                        <div class="playlist-part">
+                            <h3>🎧 قائمة تشغيلنا</h3>
+                            <div class="playlist" id="playlist"></div>
+                            <input type="text" id="song-name" placeholder="اسم الأغنية" class="input-field">
+                            <input type="text" id="song-artist" placeholder="الفنان" class="input-field">
+                            <button onclick="addToPlaylist()" class="add-btn">+ إضافة أغنية</button>
+                        </div>
+
+                        <div class="movies-part">
+                            <h3>🎬 أفلامنا</h3>
+                            <div class="watchlist" id="watchlist"></div>
+                            <div class="movie-form-grid">
+                                <input type="text" id="movie-name" placeholder="اسم الفيلم" class="input-field">
+                                <input type="text" id="movie-year" placeholder="سنة الإصدار" class="input-field">
+                                <select id="movie-rating" class="input-field">
+                                    <option value="">تقييمك؟</option>
+                                    <option value="5">⭐⭐⭐⭐⭐ (5 نجوم)</option>
+                                    <option value="4">⭐⭐⭐⭐ (4 نجوم)</option>
+                                    <option value="3">⭐⭐⭐ (3 نجوم)</option>
+                                    <option value="2">⭐⭐ (نجمتان)</option>
+                                    <option value="1">⭐ (نجمة واحدة)</option>
+                                </select>
+                                <input type="text" id="movie-image-url" placeholder="رابط صورة الفيلم" class="input-field">
+                                <input type="file" id="movie-image-file" accept="image/*" class="input-field">
+                                <textarea id="movie-description" placeholder="اكتب وصفاً أو ذكريات عن الفيلم" class="input-field"></textarea>
+                            </div>
+                            <button onclick="addToWatchlist()" class="add-btn">+ إضافة فيلم جميل</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="games-tab" class="tab-content">
+                <div class="games-section">
+                    <h2 class="section-title">🎮 الألعاب والتحديات</h2>
+                    <div class="games-container">
+                        <div class="game-part">
+                            <h3>💗 براءة</h3>
+                            <div class="quiz-form-wrapper">
+                                <div class="quiz-form-elegant">
+                                    <input type="text" id="briaa-question" placeholder="🎯 اكتب السؤال هنا..." class="quiz-input">
+                                    <input type="text" id="briaa-option-1" placeholder="🔹 الخيار الأول" class="quiz-input">
+                                    <input type="text" id="briaa-option-2" placeholder="🔹 الخيار الثاني" class="quiz-input">
+                                    <input type="text" id="briaa-option-3" placeholder="🔹 الخيار الثالث" class="quiz-input">
+                                    <input type="text" id="briaa-option-4" placeholder="🔹 الخيار الرابع" class="quiz-input">
+                                    <select id="briaa-correct-answer" class="quiz-input">
+                                        <option value="">اختر الإجابة الصحيحة</option>
+                                        <option value="1">الخيار الأول</option>
+                                        <option value="2">الخيار الثاني</option>
+                                        <option value="3">الخيار الثالث</option>
+                                        <option value="4">الخيار الرابع</option>
+                                    </select>
+                                    <button onclick="addBriaaQuestion()" class="add-question-btn">➕ إضافة سؤال براءة</button>
+                                </div>
+                            </div>
+                            <div class="quiz-container" id="briaa-quiz-container"></div>
+                        </div>
+
+                        <div class="game-part">
+                            <h3>👦 محمد</h3>
+                            <div class="quiz-form-wrapper">
+                                <div class="quiz-form-elegant">
+                                    <input type="text" id="mohammed-question" placeholder="🎯 اكتب السؤال هنا..." class="quiz-input">
+                                    <input type="text" id="mohammed-option-1" placeholder="🔹 الخيار الأول" class="quiz-input">
+                                    <input type="text" id="mohammed-option-2" placeholder="🔹 الخيار الثاني" class="quiz-input">
+                                    <input type="text" id="mohammed-option-3" placeholder="🔹 الخيار الثالث" class="quiz-input">
+                                    <input type="text" id="mohammed-option-4" placeholder="🔹 الخيار الرابع" class="quiz-input">
+                                    <select id="mohammed-correct-answer" class="quiz-input">
+                                        <option value="">اختر الإجابة الصحيحة</option>
+                                        <option value="1">الخيار الأول</option>
+                                        <option value="2">الخيار الثاني</option>
+                                        <option value="3">الخيار الثالث</option>
+                                        <option value="4">الخيار الرابع</option>
+                                    </select>
+                                    <button onclick="addMohammedQuestion()" class="add-question-btn">➕ إضافة سؤال محمد</button>
+                                </div>
+                            </div>
+                            <div class="quiz-container" id="mohammed-quiz-container"></div>
+                        </div>
+
+                        <div class="game-part">
+                            <h3>🎯 قائمة أحلامنا</h3>
+                            <div class="bucket-list" id="bucket-list"></div>
+                            <input type="text" id="wish-text" placeholder="ماذا نتمنى أن نفعل معاً؟" class="input-field">
+                            <button onclick="addWish()" class="add-btn">+ إضافة أمنية</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم القصة -->
+            <div id="story-tab" class="tab-content">
+                <div class="story-section">
+                    <h2 class="section-title">💝 قصة حبنا</h2>
+                    <div class="story-content">
+                        <div class="story-header">
+                            <div class="story-header-text">
+                                <p class="greeting-text">مرحباً <span id="user-greeting"></span> 💕</p>
+                                <p class="story-intro">هذه هي قصتنا الجميلة...</p>
+                            </div>
+                        </div>
+                        <textarea id="relationship-text" class="relationship-textarea" placeholder="أكتب قصتنا الجميلة هنا...">بدأت رحلتنا من لحظة جميلة وأصبحت حياتي أجمل بوجودك...</textarea>
+                        <button onclick="saveRelationshipText()" class="save-btn">💾 حفظ القصة</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم الذكريات الخاصة -->
+            <div id="memories-tab" class="tab-content">
+                <div class="memories-section">
+                    <h2 class="section-title">🌹 ذكرياتنا الخاصة</h2>
+                    <div class="memories-grid" id="memories-grid">
+                        <!-- سيتم إضافة الذكريات هنا -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم الرسائل -->
+            <div id="messages-tab" class="tab-content">
+                <div class="messages-section">
+                    <h2 class="section-title">💌 رسائلنا</h2>
+                    <div class="messages-container">
+                        <div class="message-form">
+                            <input type="text" id="message-title" placeholder="عنوان الرسالة" class="message-input">
+                            <textarea id="message-text" placeholder="اكتب رسالة حب..." class="message-textarea"></textarea>
+                            <button onclick="addMessage()" class="add-message-btn">📤 إضافة رسالة</button>
+                        </div>
+                        <div class="messages-list" id="messages-list">
+                            <!-- سيتم إضافة الرسائل هنا -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم الإحصائيات -->
+            <div id="stats-tab" class="tab-content">
+                <div class="stats-section">
+                    <h2 class="section-title">📊 إحصائيات علاقتنا</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">📸</div>
+                            <div class="stat-info">
+                                <div class="stat-number" id="photos-count">5</div>
+                                <div class="stat-label">صور مميزة</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💌</div>
+                            <div class="stat-info">
+                                <div class="stat-number" id="messages-count">0</div>
+                                <div class="stat-label">رسائل حب</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📅</div>
+                            <div class="stat-info">
+                                <div class="stat-number" id="days-together">0</div>
+                                <div class="stat-label">يوم معاً</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🌹</div>
+                            <div class="stat-info">
+                                <div class="stat-number" id="memories-count">0</div>
+                                <div class="stat-label">ذكرى مخزنة</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="love-graph">
+                        <h3>💖 مقياس حبنا عبر الزمن</h3>
+                        <canvas id="love-chart"></canvas>
+                    </div>
+
+                    <div class="love-quote">
+                        <p id="love-quote-text"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- زر تسجيل الخروج -->
+            <div class="logout-section">
+                <button onclick="logout()" class="logout-btn">👋 تسجيل الخروج</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

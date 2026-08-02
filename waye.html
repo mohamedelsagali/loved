@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة واعيي التعليمية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Tajawal', Arial, sans-serif;
+      background: linear-gradient(135deg,#e0f7fa 0%,#f7f8fa 100%);
+      margin: 0;
+      color: #1a237e;
+    }
+    header {
+      background: linear-gradient(90deg,#1976d2,#00bcd4);
+      color: #fff;
+      padding: 2rem 0 1rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+    nav {
+      margin: 1rem 0;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+    }
+    nav a {
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1.2rem;
+      padding: 0.5rem 1.2rem;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+    nav a.active, nav a:hover {
+      background: #00bcd4;
+      color: #fff;
+    }
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      padding: 2rem 2.5rem;
+    }
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 900;
+      margin-bottom: 0.5rem;
+    }
+    .intro {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .intro-flex {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .intro-flex img {
+      width: 160px;
+      height: 160px;
+      border-radius: 16px;
+      object-fit: cover;
+      box-shadow: 0 2px 12px rgba(25,118,210,0.12);
+      background: #e0f7fa;
+    }
+    .intro-flex .intro-text {
+      max-width: 400px;
+      text-align: right;
+      font-size: 1.15rem;
+      color: #1976d2;
+      font-weight: 700;
+    }
+    .telegram-links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .telegram-links a {
+      background: #1976d2;
+      color: #fff;
+      padding: 0.7rem 2rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(25,118,210,0.08);
+      transition: background 0.2s;
+    }
+    .telegram-links a:hover {
+      background: #00bcd4;
+    }
+    .subject-section {
+      margin-bottom: 2rem;
+    }
+    .subject-title {
+      font-size: 1.7rem;
+      color: #1976d2;
+      margin-bottom: 1rem;
+      font-weight: 900;
+    }
+    .video-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+    .video-card {
+      background: #e3f2fd;
+      border-radius: 8px;
+      padding: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .video-card iframe {
+      width: 220px;
+      height: 130px;
+      border-radius: 6px;
+      border: none;
+      background: #fff;
+    }
+    .video-card .video-title {
+      font-weight: 700;
+      color: #1a237e;
+      font-size: 1.1rem;
+    }
+    .subject-btn {
+      background: #e3f2fd;
+      color: #1976d2;
+      border: none;
+      padding: 0.7rem 2rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(25,118,210,0.08);
+      transition: background 0.2s, color 0.2s;
+    }
+    .subject-btn.active {
+      background: #1976d2;
+      color: #fff;
+    }
+    .video-viewer-flex {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+    }
+    .video-main {
+      flex: 2;
+      min-width: 320px;
+      background: #e3f2fd;
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .video-list-side {
+      flex: 1;
+      min-width: 180px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .video-list-side .video-card {
+      cursor: pointer;
+      background: #fff;
+      border: 2px solid #e3f2fd;
+      transition: border 0.2s;
+    }
+    .video-list-side .video-card.selected {
+      border: 2px solid #1976d2;
+      background: #e3f2fd;
+    }
+    .video-main iframe {
+      width: 100%;
+      max-width: 520px;
+      height: 320px;
+      border-radius: 8px;
+      border: none;
+      background: #fff;
+      margin-bottom: 1rem;
+    }
+    .video-controls {
+      display: flex;
+      gap: 0.7rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .video-controls button {
+      background: #1976d2;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.5rem 1.2rem;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .video-controls button:hover {
+      background: #00bcd4;
+    }
+    @media (max-width: 600px) {
+      .container { padding: 1rem; }
+      h1 { font-size: 1.5rem; }
+      .intro-flex { flex-direction: column; gap: 1rem; }
+      .intro-flex img { width: 100px; height: 100px; }
+      .video-card iframe { width: 100px; height: 70px; }
+    }
+    @media (max-width: 900px) {
+      .video-viewer-flex { flex-direction: column; gap: 1rem; }
+      .video-main { max-width: 100%; }
+      .video-list-side { flex-direction: row; gap: 0.5rem; min-width: unset; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>منصة واعيي التعليمية</h1>
+    <nav>
+      <a href="#intro" class="active" onclick="showPage('intro')">تعريف المنصة</a>
+      <a href="#first" onclick="showPage('first')">مواد أولى ثانوي</a>
+      <a href="#second" onclick="showPage('second')">مواد ثانية ثانوي</a>
+    </nav>
+  </header>
+  <div class="container">
+    <!-- الصفحة التعريفية -->
+    <section id="intro-section" class="intro">
+      <div class="intro-flex">
+        <img src="logo.png" alt="شعار واعيي">
+        <div class="intro-text">
+          منصة واعيي التعليمية تجمع أفضل المصادر والفيديوهات للمرحلة الثانوية، وتوفر روابط مباشرة لقنوات التليجرام.
+        </div>
+      </div>
+      <h2>مرحبًا بك في منصة واعيي التعليمية</h2>
+      <div class="telegram-links">
+        <a href="https://t.me/yourchannel1" target="_blank">قناة الرياضيات على التليجرام</a>
+        <a href="https://t.me/yourchannel2" target="_blank">قناة الفيزياء على التليجرام</a>
+        <a href="https://t.me/yourchannel3" target="_blank">قناة منصة واعيي العامة</a>
+      </div>
+    </section>
+    <!-- مواد أولى ثانوي -->
+    <section id="first-section" class="subject-section" style="display:none">
+      <div style="display:flex; gap:1rem; justify-content:center; margin-bottom:2rem;">
+        <button class="subject-btn" onclick="showFirstSubject('math')">رياضيات</button>
+        <button class="subject-btn" onclick="showFirstSubject('phy')">فيزياء</button>
+      </div>
+      <div id="first-math-block" style="display:none">
+        <div class="subject-title">رياضيات أولى ثانوي</div>
+        <div class="video-viewer-flex">
+          <div class="video-main" id="first-math-main"></div>
+          <div class="video-list-side" id="first-math-side"></div>
+        </div>
+      </div>
+      <div id="first-phy-block" style="display:none">
+        <div class="subject-title">فيزياء أولى ثانوي</div>
+        <div class="video-viewer-flex">
+          <div class="video-main" id="first-phy-main"></div>
+          <div class="video-list-side" id="first-phy-side"></div>
+        </div>
+      </div>
+    </section>
+    <!-- مواد ثانية ثانوي -->
+    <section id="second-section" class="subject-section" style="display:none">
+      <div style="display:flex; gap:1rem; justify-content:center; margin-bottom:2rem;">
+        <button class="subject-btn" onclick="showSecondSubject('math')">رياضيات</button>
+        <button class="subject-btn" onclick="showSecondSubject('phy')">فيزياء</button>
+      </div>
+      <div id="second-math-block" style="display:none">
+        <div class="subject-title">رياضيات ثانية ثانوي</div>
+        <div class="video-viewer-flex">
+          <div class="video-main" id="second-math-main"></div>
+          <div class="video-list-side" id="second-math-side"></div>
+        </div>
+      </div>
+      <div id="second-phy-block" style="display:none">
+        <div class="subject-title">فيزياء ثانية ثانوي</div>
+        <div class="video-viewer-flex">
+          <div class="video-main" id="second-phy-main"></div>
+          <div class="video-list-side" id="second-phy-side"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    // واجهات
+    function showPage(page) {
+      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+      document.querySelector(`nav a[href='#${page}']`).classList.add('active');
+      document.getElementById('intro-section').style.display = (page === 'intro') ? '' : 'none';
+      document.getElementById('first-section').style.display = (page === 'first') ? '' : 'none';
+      document.getElementById('second-section').style.display = (page === 'second') ? '' : 'none';
+    }
+    // إظهار مادة أولى ثانوي
+    function showFirstSubject(subj) {
+      document.getElementById('first-math-block').style.display = (subj === 'math') ? '' : 'none';
+      document.getElementById('first-phy-block').style.display = (subj === 'phy') ? '' : 'none';
+      document.querySelectorAll('#first-section .subject-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelector(`#first-section .subject-btn[onclick*='${subj}']`).classList.add('active');
+    }
+    // إظهار مادة ثانية ثانوي
+    function showSecondSubject(subj) {
+      document.getElementById('second-math-block').style.display = (subj === 'math') ? '' : 'none';
+      document.getElementById('second-phy-block').style.display = (subj === 'phy') ? '' : 'none';
+      document.querySelectorAll('#second-section .subject-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelector(`#second-section .subject-btn[onclick*='${subj}']`).classList.add('active');
+    }
+    // بيانات الفيديوهات
+    const firstMathVideos = [
+      {title:'درس 1 - الأعداد الحقيقية',url:'https://www.youtube.com/watch?v=1A2B3C4D5E6'},
+      {title:'درس 2 - الجذور والتربيع',url:'https://www.youtube.com/watch?v=2B3C4D5E6F7'},
+      {title:'درس 3 - المعادلات',url:'https://www.youtube.com/watch?v=3C4D5E6F7G8'},
+      {title:'درس 4 - الدوال',url:'https://www.youtube.com/watch?v=4D5E6F7G8H9'},
+      {title:'درس 5 - المتباينات',url:'https://www.youtube.com/watch?v=5E6F7G8H9I0'},
+      {title:'درس 6 - التحليل',url:'https://www.youtube.com/watch?v=6F7G8H9I0J1'},
+      {title:'درس 7 - الهندسة',url:'https://www.youtube.com/watch?v=7G8H9I0J1K2'},
+      {title:'درس 8 - الإحصاء',url:'https://www.youtube.com/watch?v=8H9I0J1K2L3'},
+      {title:'درس 9 - الاحتمالات',url:'https://www.youtube.com/watch?v=9I0J1K2L3M4'},
+      {title:'درس 10 - مراجعة عامة',url:'https://www.youtube.com/watch?v=0J1K2L3M4N5'}
+    ];
+    const firstPhyVideos = [
+      {title:'درس 1 - الحركة',url:'https://www.youtube.com/watch?v=1Z2X3C4V5B6'},
+      {title:'درس 2 - القوى',url:'https://www.youtube.com/watch?v=2X3C4V5B6N7'},
+      {title:'درس 3 - الطاقة',url:'https://www.youtube.com/watch?v=3C4V5B6N7M8'},
+      {title:'درس 4 - الشغل',url:'https://www.youtube.com/watch?v=4V5B6N7M8Q9'},
+      {title:'درس 5 - الحرارة',url:'https://www.youtube.com/watch?v=5B6N7M8Q9R0'},
+      {title:'درس 6 - الكهرباء',url:'https://www.youtube.com/watch?v=6N7M8Q9R0S1'},
+      {title:'درس 7 - المغناطيسية',url:'https://www.youtube.com/watch?v=7M8Q9R0S1T2'},
+      {title:'درس 8 - الضوء',url:'https://www.youtube.com/watch?v=8Q9R0S1T2U3'},
+      {title:'درس 9 - الصوت',url:'https://www.youtube.com/watch?v=9R0S1T2U3V4'},
+      {title:'درس 10 - مراجعة عامة',url:'https://www.youtube.com/watch?v=0S1T2U3V4W5'}
+    ];
+    const secondMathVideos = [
+      {title:'درس 1 - النهايات',url:'https://www.youtube.com/watch?v=1A2B3C4D5E7'},
+      {title:'درس 2 - الاشتقاق',url:'https://www.youtube.com/watch?v=2B3C4D5E6F8'},
+      {title:'درس 3 - التكامل',url:'https://www.youtube.com/watch?v=3C4D5E6F7G9'},
+      {title:'درس 4 - اللوغاريتمات',url:'https://www.youtube.com/watch?v=4D5E6F7G8H0'},
+      {title:'درس 5 - المتتاليات',url:'https://www.youtube.com/watch?v=5E6F7G8H9I1'},
+      {title:'درس 6 - الهندسة التحليلية',url:'https://www.youtube.com/watch?v=6F7G8H9I0J2'},
+      {title:'درس 7 - الإحصاء',url:'https://www.youtube.com/watch?v=7G8H9I0J1K3'},
+      {title:'درس 8 - الاحتمالات',url:'https://www.youtube.com/watch?v=8H9I0J1K2L4'},
+      {title:'درس 9 - مراجعة عامة',url:'https://www.youtube.com/watch?v=9I0J1K2L3M5'},
+      {title:'درس 10 - مسائل متنوعة',url:'https://www.youtube.com/watch?v=0J1K2L3M4N6'}
+    ];
+    const secondPhyVideos = [
+      {title:'درس 1 - الكهربية',url:'https://www.youtube.com/watch?v=1Z2X3C4V5B8'},
+      {title:'درس 2 - المغناطيسية',url:'https://www.youtube.com/watch?v=2X3C4V5B6N9'},
+      {title:'درس 3 - الضوء',url:'https://www.youtube.com/watch?v=3C4V5B6N7M0'},
+      {title:'درس 4 - الصوت',url:'https://www.youtube.com/watch?v=4V5B6N7M8Q1'},
+      {title:'درس 5 - الطاقة',url:'https://www.youtube.com/watch?v=5B6N7M8Q9R2'},
+      {title:'درس 6 - الحركة',url:'https://www.youtube.com/watch?v=6N7M8Q9R0S3'},
+      {title:'درس 7 - القوى',url:'https://www.youtube.com/watch?v=7M8Q9R0S1T4'},
+      {title:'درس 8 - الحرارة',url:'https://www.youtube.com/watch?v=8Q9R0S1T2U5'},
+      {title:'درس 9 - مراجعة عامة',url:'https://www.youtube.com/watch?v=9R0S1T2U3V6'},
+      {title:'درس 10 - مسائل متنوعة',url:'https://www.youtube.com/watch?v=0S1T2U3V4W7'}
+    ];
+    // عرض الفيديوات بطريقة حديثة
+    function renderVideoViewer(list, mainId, sideId) {
+      let selected = 0;
+      function renderMain(idx) {
+        const v = list[idx];
+        const videoId = extractYouTubeID(v.url);
+        document.getElementById(mainId).innerHTML = `
+          <iframe id="main-iframe" src='https://www.youtube.com/embed/${videoId}' allowfullscreen></iframe>
+          <div class="video-title">${v.title}</div>
+          <div class="video-controls">
+            <button onclick="mainPlayPause()">بدء/توقف</button>
+            <button onclick="mainMuteUnmute()">صوت</button>
+            <button onclick="mainFullscreen()">ملء الشاشة</button>
+          </div>
+        `;
+      }
+      function renderSide(idx) {
+        document.getElementById(sideId).innerHTML = list.map((v,i) => {
+          const videoId = extractYouTubeID(v.url);
+          return `<div class="video-card${i===idx?' selected':''}" onclick="window['${sideId}_select'](${i})"><img src='https://img.youtube.com/vi/${videoId}/mqdefault.jpg' style='width:100px;border-radius:6px'><div class='video-title'>${v.title}</div></div>`;
+        }).join('');
+      }
+      window[sideId+'_select'] = function(i) {
+        selected = i;
+        renderMain(selected);
+        renderSide(selected);
+      };
+      renderMain(selected);
+      renderSide(selected);
+    }
+    // تحكم الفيديو الرئيسي (بدء/توقف، صوت، ملء شاشة)
+    function mainPlayPause() {
+      const iframe = document.getElementById('main-iframe');
+      // لا يمكن التحكم مباشرة في يوتيوب iframe، يمكن فقط ملء الشاشة
+      alert('يمكنك التحكم في التشغيل من داخل الفيديو نفسه.');
+    }
+    function mainMuteUnmute() {
+      alert('يمكنك التحكم في الصوت من داخل الفيديو نفسه.');
+    }
+    function mainFullscreen() {
+      const iframe = document.getElementById('main-iframe');
+      if (iframe.requestFullscreen) iframe.requestFullscreen();
+      else if (iframe.webkitRequestFullscreen) iframe.webkitRequestFullscreen();
+      else if (iframe.mozRequestFullScreen) iframe.mozRequestFullScreen();
+      else if (iframe.msRequestFullscreen) iframe.msRequestFullscreen();
+    }
+    // عرض الفيديوات لكل مادة
+    function renderVideos() {
+      renderVideoViewer(firstMathVideos, 'first-math-main', 'first-math-side');
+      renderVideoViewer(firstPhyVideos, 'first-phy-main', 'first-phy-side');
+      renderVideoViewer(secondMathVideos, 'second-math-main', 'second-math-side');
+      renderVideoViewer(secondPhyVideos, 'second-phy-main', 'second-phy-side');
+    }
+    // استخراج ID من رابط يوتيوب
+    function extractYouTubeID(url) {
+      const match = url.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/);
+      return match ? match[1] : '';
+    }
+    // تهيئة
+    showPage('intro');
+    renderVideos();
+    showFirstSubject('math');
+    showSecondSubject('math');
+  </script>
+</body>
+</html>
